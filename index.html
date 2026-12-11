@@ -3,15 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amartya Chakraborty // Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio of Amartya Chakraborty, a Computer Science student interested in cybersecurity, systems, and software development.">
+<meta name="theme-color" content="#1a1919">
+<meta property="og:title" content="Amartya Chakraborty — Computer Science Portfolio">
+<meta property="og:description" content="Projects, education, skills, and learning progress in computer science and cybersecurity.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="me.jpg">
+<title>Amartya Chakraborty — Portfolio</title>
 <link rel="icon" type="image/jpeg" href="me.jpg">
 <style>
   :root {
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: "Segoe UI", Arial, sans-serif;
+    --font-body: "Segoe UI", Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
     --accent: rgb(230, 46, 26);
     --accent-dim: rgb(196, 36, 19);
@@ -140,8 +144,52 @@
     transform: translateX(14px);
   }
 
+  .nav-menu {
+    display: none;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .nav-menu-lines,
+  .nav-menu-lines::before,
+  .nav-menu-lines::after {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    display: block;
+  }
+  .nav-menu-lines { position: relative; }
+  .nav-menu-lines::before,
+  .nav-menu-lines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+  .nav-menu-lines::before { top: -6px; }
+  .nav-menu-lines::after { top: 6px; }
+
   @media (max-width: 860px) {
-    .nav-links { display: none; }
+    nav .wrap { height: auto; min-height: 64px; flex-wrap: wrap; }
+    .nav-menu { display: inline-flex; margin-left: auto; }
+    .theme-toggle { margin-left: 8px; }
+    .theme-toggle #themeLabel { display: none; }
+    .nav-links {
+      display: none;
+      width: 100%;
+      order: 3;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      padding: 8px 0;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 0; }
   }
 
   /* HERO */
@@ -553,7 +601,10 @@
 <nav>
   <div class="wrap">
     <div class="nav-mark"><strong>Amartya</strong> Chakraborty</div>
-    <div class="nav-links">
+    <button class="nav-menu" id="navMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+      <span class="nav-menu-lines" aria-hidden="true"></span>
+    </button>
+    <div class="nav-links" id="navLinks">
       <a href="#profile">PROFILE</a>
       <a href="#focus">FOCUS</a>
       <a href="#projects">PROJECTS</a>
@@ -570,10 +621,10 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">> Computer Science Student · Aspiring Cybersecurity Professional</div>
+      <div class="eyebrow">> Computer Science Student · Cybersecurity & Software Development</div>
       <h1 class="name">Amartya Chakraborty</h1>
       <p class="hero-lede">
-        I’m at the beginning of my computer science journey at BRAC University, exploring technology, learning how software and systems work, and building the foundations for a future in cybersecurity.
+        Computer Science student at BRAC University focused on understanding software, systems, networking, and cybersecurity through university coursework and practical projects.
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -590,12 +641,12 @@
     <div class="hero-card">
       <div class="hero-card-bar">
         <span></span><span></span><span></span>
-        <div class="label">CURRENT STATUS // GETTING STARTED</div>
+        <div class="label">CURRENT STATUS // LEARNING & BUILDING</div>
       </div>
       <div class="hero-card-body">
         <p><strong>Institution:</strong> BRAC University</p>
         <p><strong>Program:</strong> BSc in Computer Science</p>
-        <p><strong>Status:</strong> Preparing to begin my CS studies and building my foundation in software, systems, and cybersecurity.</p>
+        <p><strong>Focus:</strong> Building a strong foundation in programming, systems, networking, and cybersecurity.</p>
       </div>
     </div>
   </div>
@@ -629,7 +680,7 @@
 <section id="focus">
   <div class="wrap">
     <div class="section-head">
-      <h2 class="section-title">Areas of Focus</h2>
+      <h2 class="section-title">Skills</h2>
       <div class="section-num">02</div>
     </div>
 
@@ -637,7 +688,7 @@
       <div class="arsenal-card">
         <div class="arsenal-category">Systems & Environment</div>
         <div class="arsenal-title">Systems & Linux</div>
-        <p class="arsenal-desc">Exploring command-line environments, shell tools, and version control foundations.</p>
+        <p class="arsenal-desc">Currently learning command-line workflows, shell tools, and version control foundations.</p>
         <div class="skill-tags">
           <span class="tag">Linux</span>
           <span class="tag">Bash</span>
@@ -648,7 +699,7 @@
       <div class="arsenal-card">
         <div class="arsenal-category">Security Fundamentals</div>
         <div class="arsenal-title">Network Security</div>
-        <p class="arsenal-desc">Beginning to look at network packets, protocol layouts, and security concepts.</p>
+        <p class="arsenal-desc">Building foundational knowledge of network traffic, protocol layouts, and security concepts.</p>
         <div class="skill-tags">
           <span class="tag">Wireshark</span>
           <span class="tag">Nmap</span>
@@ -659,7 +710,7 @@
       <div class="arsenal-card">
         <div class="arsenal-category">Development & Practice</div>
         <div class="arsenal-title">Development & Automation</div>
-        <p class="arsenal-desc">Building small scripts and web projects while learning the fundamentals of software development.</p>
+        <p class="arsenal-desc">Using scripting and web projects to practice programming and software development fundamentals.</p>
         <div class="skill-tags">
           <span class="tag">Python</span>
           <span class="tag">JavaScript</span>
@@ -686,11 +737,11 @@
 
         <div class="op-grid">
           <div>
-            <div class="op-field-label">What I Built</div>
-            <div class="op-field-val">A medical website built for a practicing doctor, focused on presenting professional information, services, and appointment-related details through a clean and accessible interface.</div>
+            <div class="op-field-label">Overview</div>
+            <div class="op-field-val">A responsive professional website presenting a doctor’s background, services, and appointment information in a clear, accessible interface.</div>
           </div>
           <div>
-            <div class="op-field-label">Technologies Used</div>
+            <div class="op-field-label">Technology</div>
             <div class="op-field-val">HTML5, CSS3, JavaScript</div>
           </div>
         </div>
@@ -698,29 +749,6 @@
         <div class="op-footer">
           <a href="https://github.com/amartya0507/DrRajashishChakraborty.git" target="_blank" rel="noopener noreferrer" class="op-link">GitHub Repository →</a>
           <a href="https://amartya0507.github.io/DrRajashishChakraborty/" target="_blank" rel="noopener noreferrer" class="op-link">Live Demo →</a>
-        </div>
-      </div>
-
-      <div class="op-card">
-        <div class="op-header">
-          <div class="op-title">Personal Technical Portfolio</div>
-          <div class="op-status">ACTIVE</div>
-        </div>
-
-        <div class="op-grid">
-          <div>
-            <div class="op-field-label">What I Built</div>
-            <div class="op-field-val">A personal website to document my academic progress, share projects, and track my growth in computer science.</div>
-          </div>
-          <div>
-            <div class="op-field-label">Technologies Used</div>
-            <div class="op-field-val">HTML5, CSS Variables, JavaScript</div>
-          </div>
-        </div>
-
-        <div class="op-footer">
-          <a href="https://github.com/amartya0507/Amartya-s-Portfolio" target="_blank" rel="noopener noreferrer" class="op-link">GitHub Repository →</a>
-          <a href="https://amartya0507.github.io/Amartya-s-Portfolio/" target="_blank" rel="noopener noreferrer" class="op-link">Live Demo →</a>
         </div>
       </div>
     </div>
@@ -759,19 +787,41 @@
 </section>
 
 <footer>
-  AMARTYA CHAKRABORTY // THE BEGINNING
+  AMARTYA CHAKRABORTY // COMPUTER SCIENCE STUDENT
 </footer>
 
 <script>
-  // Theme toggle
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
   const label = document.getElementById('themeLabel');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = document.getElementById('navLinks');
+
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  const preferredTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  const initialTheme = savedTheme || preferredTheme;
+  root.setAttribute('data-theme', initialTheme);
+  label.textContent = initialTheme === 'dark' ? 'Dark' : 'Light';
 
   toggle.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     label.textContent = next === 'dark' ? 'Dark' : 'Light';
+    localStorage.setItem('portfolio-theme', next);
+  });
+
+  navMenu.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navMenu.setAttribute('aria-expanded', String(open));
+    navMenu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navMenu.setAttribute('aria-expanded', 'false');
+      navMenu.setAttribute('aria-label', 'Open navigation');
+    });
   });
 </script>
 
