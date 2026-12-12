@@ -2,7 +2,7 @@
 
 A responsive personal portfolio documenting my Computer Science studies, projects, skills, and learning journey.
 
-**Live site:** https://amartya0507.github.io/Amartya-s-Portfolio/
+**Live site:** https://amartya0507.github.io/amartya.dev/
 
 ## Built with
 
